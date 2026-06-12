@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Walnut Leaf Disease Detection{% endblock %}
+
+{% block content %}
+<section class="dashboard-grid">
+  <div class="left-column">
+    <article class="card upload-card" id="upload-card">
+      <div class="section-heading">
+        <span class="green-accent"></span>
+        <div>
+          <h2>Upload Walnut Leaf Image</h2>
+          <p>Upload a clear image of the walnut leaf for disease prediction.</p>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="Upload mode">
+        <button class="mode-tab active" data-mode="upload" type="button">Upload Image</button>
+        <button class="mode-tab" data-mode="camera" type="button">Scan with Camera</button>
+      </div>
+
+      <div class="mode-panel active" id="upload-mode">
+        <form id="prediction-form" enctype="multipart/form-data">
+          <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/jpg" hidden>
+          <label for="image-input" class="dropzone" id="dropzone">
+            <span class="upload-icon">☁</span>
+            <strong>Drag &amp; drop an image here</strong>
+            <small>or</small>
+            <span class="browse-button">Browse Image</span>
+          </label>
+          <div class="file-rules">Supported formats: JPG, JPEG, PNG <span></span> Max size: 10MB</div>
+          <div class="preview-wrap hidden" id="upload-preview-wrap">
+            <img id="upload-preview" alt="Selected walnut leaf preview">
+            <button class="secondary-button" id="clear-upload" type="button">Remove Image</button>
+          </div>
+          <button class="primary-button analyze-button" id="analyze-upload" type="submit" disabled>Analyze Leaf</button>
+        </form>
+      </div>
+
+      <div class="mode-panel" id="camera-mode">
+        <div class="camera-box">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="capture-canvas" class="hidden"></canvas>
+          <img id="camera-preview" class="hidden" alt="Captured walnut leaf preview">
+        </div>
+        <div class="camera-actions">
+          <button class="secondary-button" id="open-camera" type="button">Open Camera</button>
+          <button class="secondary-button" id="capture-image" type="button" disabled>Capture Image</button>
+          <button class="primary-button" id="analyze-camera" type="button" disabled>Analyze Leaf</button>
+        </div>
+        <p class="helper-text">Camera access works on localhost and HTTPS deployment links.</p>
+      </div>
+    </article>
+
+    <article class="card examples-card">
+      <div class="section-heading compact">
+        <span class="green-accent"></span>
+        <h2>Example Images</h2>
+      </div>
+      <div class="example-grid">
+        <div class="example-card leaf-a"><div class="leaf-shape"></div><span>Eriophyes<br>tristriatus</span></div>
+        <div class="example-card leaf-b"><div class="leaf-shape"></div><span>Healthy</span></div>
+        <div class="example-card leaf-c"><div class="leaf-shape"></div><span>Macrophomina<br>phaseolina</span></div>
+        <div class="example-card leaf-d"><div class="leaf-shape"></div><span>Stephanitis<br>pyri</span></div>
+      </div>
+      <div class="note-card">
+        <strong>ⓘ Note</strong>
+        <p>For better results, upload clear images of the upper side of the leaf captured in good lighting conditions.</p>
+      </div>
+    </article>
+  </div>
+
+  <aside class="right-column">
+    <article class="card result-card">
+      <div class="section-heading compact">
+        <span class="green-accent"></span>
+        <h2>Prediction Result</h2>
+      </div>
+
+      <div class="empty-result" id="empty-result">
+        <div class="empty-icon">🍃</div>
+        <h3>Prediction result will appear here after analysis.</h3>
+        <p>Upload or capture a walnut leaf image and click Analyze Leaf.</p>
+      </div>
+
+      <div class="result-content hidden" id="result-content">
+        <img class="result-image" id="result-image" alt="Analyzed walnut leaf image">
+
+        <div class="prediction-panel">
+          <span>Predicted Class</span>
+          <h3 id="predicted-class">—</h3>
+          <span>Confidence Score</span>
+          <strong id="confidence-value">—</strong>
+          <div class="progress-bar" aria-label="Confidence score">
+            <div id="confidence-progress"></div>
+          </div>
+        </div>
+
+        <div class="treatment-card">
+          <div class="treatment-icon">✚</div>
+          <div>
+            <h4>Treatment Recommendation</h4>
+            <p id="recommendation-text">—</p>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="secondary-button" id="upload-another" type="button">⟳ Upload Another</button>
+          <a class="primary-button link-button disabled" id="download-result" href="#" aria-disabled="true">⇩ Download Result</a>
+        </div>
+      </div>
+
+      <div class="loading-state hidden" id="loading-state">
+        <div class="spinner"></div>
+        <p>Analyzing walnut leaf image...</p>
+      </div>
+
+      <div class="error-message hidden" id="error-message"></div>
+    </article>
+  </aside>
+</section>
+{% endblock %}

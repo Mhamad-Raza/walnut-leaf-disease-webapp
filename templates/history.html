@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}History | Walnut Leaf Disease Detection{% endblock %}
+
+{% block content %}
+<section class="page-header card">
+  <h2>Prediction History</h2>
+  <p>Previous walnut leaf predictions saved in <code>data/history.json</code>.</p>
+</section>
+
+<section class="history-grid">
+  {% if history %}
+    {% for item in history %}
+      <article class="card history-card">
+        <img src="{{ item.image_url }}" alt="Walnut leaf prediction image">
+        <div>
+          <h3>{{ item.predicted_class }}</h3>
+          <p><strong>Confidence:</strong> {{ item.confidence }}%</p>
+          <p><strong>Date:</strong> {{ item.timestamp }}</p>
+          <p>{{ item.recommendation }}</p>
+          <a class="primary-button link-button" href="{{ url_for('download_result', history_id=item.id) }}">Download Result</a>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <article class="card empty-page-card">
+      <h3>No predictions yet</h3>
+      <p>Upload or scan a walnut leaf image from the dashboard to create the first history record.</p>
+      <a class="primary-button link-button" href="{{ url_for('index') }}">Go to Dashboard</a>
+    </article>
+  {% endif %}
+</section>
+{% endblock %}
